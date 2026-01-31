@@ -51,6 +51,68 @@
 
 <script>
     // Placeholder for functionality to be added in future exercises
+    const taskInput = document.getElementById('taskInput');
+    const todoList = document.getElementById('todoList');
+    
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+
+    const deleteBtn = document.createElement("button");
+   deleteBtn.onclick = () => removetask(li)
+
+
+    const editBtn = document.createElement("button");
+    editBtn.onclick = () => edittask()
+
+    function edittask(){
+        const newTask = prompt("Edit your task: ",span.textContent)
+      if (newTask !== null && newTask.trim() !== "") {
+        span.textContent = newTask.trim(); // Set the new task text
+    }
+
+
+    }
+
+    function removetask(task){
+        todoList.removeChild(task)
+
+    }
+
+
+    function addTask() {
+        if (taskInput.value.trim() == ""){
+            alert("Please enter a task.");
+        } else {
+
+            span.innerText = taskInput.value;
+            deleteBtn.innerText = "Delete";
+            editBtn.innerText = "Edit";
+
+            li.appendChild(span)
+            li.appendChild(editBtn)
+            li.appendChild(deleteBtn)
+
+            todoList.appendChild(li)
+
+            taskInput.value = ""
+
+
+
+
+
+
+
+            
+            }
+            
+
+         
+
+            
+        }
+    
+
 </script>
 
 </body>
